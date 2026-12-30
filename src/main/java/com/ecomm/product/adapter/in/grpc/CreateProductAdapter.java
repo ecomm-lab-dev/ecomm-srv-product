@@ -3,7 +3,7 @@ package com.ecomm.product.adapter.in.grpc;
 import com.ecomm.product.application.dto.CreateProductRequestDomainDTO;
 import com.ecomm.product.domain.enums.Categoria;
 import com.ecomm.product.domain.exception.BusinessException;
-import com.ecomm.product.port.in.CreateProductUseCase;
+import com.ecomm.product.port.in.CreateProductUseCasePort;
 import io.grpc.stub.StreamObserver;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -19,7 +19,7 @@ import java.math.BigDecimal;
 @RequiredArgsConstructor
 public class CreateProductAdapter extends CreateProductGrpc.CreateProductImplBase {
 
-    private final CreateProductUseCase createProductUseCase;
+    private final CreateProductUseCasePort createProductUseCase;
 
     @Override
     public void createProduct(CreateProductRequest req, StreamObserver<CreateProductResponse> obs) {
